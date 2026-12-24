@@ -5,9 +5,11 @@ Personal academic website for Devanath P R — Scientific Assistant (Library) at
 ## Structure
 
 ```
-index.html         Home
-about.html          About / bio / timeline
+index.html          Home: about, employment, education
+about.html          Redirects to index.html
 research.html       Publications, talks, distinctions
+projects.html       Library technology projects and guides
+projects/           One page per project (images in assets/images/projects/)
 contact.html        Contact details
 assets/css/style.css  Shared stylesheet
 ```
