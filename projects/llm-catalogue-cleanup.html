@@ -305,20 +305,16 @@ document.querySelectorAll('pre.prompt').forEach(function (pre) {
 </script>
 
 <script>
-/* Comments (giscus). Fill in the two IDs from https://giscus.app, then upload this file. */
+/* Comments (giscus) */
 (function () {
   var cfg = {
     repo: 'devanathpr/devanathpr.github.io',
-    repoId: 'REPLACE_WITH_REPO_ID',          /* data-repo-id from giscus.app */
+    repoId: 'R_kgDOP4xrxA',
     category: 'Announcements',
-    categoryId: 'REPLACE_WITH_CATEGORY_ID'   /* data-category-id from giscus.app */
+    categoryId: 'DIC_kwDOP4xrxM4DOP12'
   };
   var box = document.querySelector('.giscus');
   if (!box) return;
-  if (cfg.repoId.indexOf('REPLACE') === 0 || cfg.categoryId.indexOf('REPLACE') === 0) {
-    box.innerHTML = '<p class="comments__soon">Comments are coming soon.</p>';
-    return;
-  }
   var g = document.createElement('script');
   g.src = 'https://giscus.app/client.js';
   g.setAttribute('data-repo', cfg.repo);
