@@ -269,6 +269,12 @@ Use plain language for staff who are not cataloguing specialists.</code></pre>
     </ul>
 
     <p class="note">The cleanup was done with Claude Opus 5.5 (Anthropic) as an analysis and programming assistant. All rules, decisions, imports and checks were made by us. Questions or want to try this in your library? <a href="mailto:devanath.pr@icts.res.in">Write to me</a>.</p>
+
+    <section class="comments" id="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Comments</h2>
+      <p class="comments__intro">Tried this in your library, or have a question? Leave a comment below. Commenting uses a free GitHub account. No GitHub account? <a href="mailto:devanath.pr@icts.res.in?subject=Catalogue%20cleanup%20guide">Write to me</a> instead.</p>
+      <div class="giscus"></div>
+    </section>
   </main>
 </div>
 
@@ -296,6 +302,41 @@ document.querySelectorAll('pre.prompt').forEach(function (pre) {
   });
   pre.appendChild(b);
 });
+</script>
+
+<script>
+/* Comments (giscus). Fill in the two IDs from https://giscus.app, then upload this file. */
+(function () {
+  var cfg = {
+    repo: 'devanathpr/devanathpr.github.io',
+    repoId: 'REPLACE_WITH_REPO_ID',          /* data-repo-id from giscus.app */
+    category: 'Announcements',
+    categoryId: 'REPLACE_WITH_CATEGORY_ID'   /* data-category-id from giscus.app */
+  };
+  var box = document.querySelector('.giscus');
+  if (!box) return;
+  if (cfg.repoId.indexOf('REPLACE') === 0 || cfg.categoryId.indexOf('REPLACE') === 0) {
+    box.innerHTML = '<p class="comments__soon">Comments are coming soon.</p>';
+    return;
+  }
+  var g = document.createElement('script');
+  g.src = 'https://giscus.app/client.js';
+  g.setAttribute('data-repo', cfg.repo);
+  g.setAttribute('data-repo-id', cfg.repoId);
+  g.setAttribute('data-category', cfg.category);
+  g.setAttribute('data-category-id', cfg.categoryId);
+  g.setAttribute('data-mapping', 'pathname');
+  g.setAttribute('data-strict', '1');
+  g.setAttribute('data-reactions-enabled', '1');
+  g.setAttribute('data-emit-metadata', '0');
+  g.setAttribute('data-input-position', 'top');
+  g.setAttribute('data-theme', 'light');
+  g.setAttribute('data-lang', 'en');
+  g.setAttribute('data-loading', 'lazy');
+  g.crossOrigin = 'anonymous';
+  g.async = true;
+  box.appendChild(g);
+})();
 </script>
 </body>
 </html>

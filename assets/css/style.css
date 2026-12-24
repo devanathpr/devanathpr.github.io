@@ -400,3 +400,10 @@ pre.prompt::before {
 .checklist li::before { content: "\2610"; position: absolute; left: 0; color: var(--link); }
 
 .note { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--border-strong); padding-top: 1em; margin-top: 2em; }
+
+/* ---------- comments (giscus) ---------- */
+
+.comments { margin-top: 2.5em; }
+.comments__intro { font-size: 0.92rem; }
+.comments__soon { color: var(--muted); font-style: italic; font-size: 0.92rem; }
+.giscus { margin-top: 0.8em; min-height: 2em; }
