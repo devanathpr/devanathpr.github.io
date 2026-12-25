@@ -73,10 +73,29 @@
 
     <div class="step">
       <h3><span class="num">1</span> Find your institution's ID</h3>
-      <p>Every institution has an ID in OpenAlex. Open this address in your browser, with your institution's name in place of the capital letters:</p>
-      <pre class="prompt snippet" data-label="Address"><code>https://api.openalex.org/institutions?search=YOUR INSTITUTION NAME&amp;select=id,display_name,country_code</code></pre>
-      <p>Find your institution in the result. Its ID is the last part of the <code>id</code> line: the letter <b>I</b> followed by numbers.</p>
-      <p class="check"><b>Check:</b> the name and country are yours. Many institutions have similar names.</p>
+      <p>Every institution has an ID in OpenAlex: the letter <b>I</b> followed by numbers.</p>
+      <ol>
+        <li>Open <a href="https://openalex.org/" target="_blank" rel="noopener">openalex.org</a>. In the search box, click <b>works</b> and choose <b>Institutions</b>.</li>
+      </ol>
+      <figure>
+        <img src="../assets/images/projects/openalex-publications/choose-institutions.png" alt="OpenAlex search box with the menu open and Institutions selected" width="544" height="284" loading="lazy">
+        <figcaption>Change "works" to "Institutions".</figcaption>
+      </figure>
+      <ol start="2">
+        <li>Type your institution's name and click it when it appears below the box. If you don't see it, try the full name, an older name or a shorter part of the name.</li>
+      </ol>
+      <figure>
+        <img src="../assets/images/projects/openalex-publications/search-institution.png" alt="OpenAlex search box with an institution's name typed in and the matching institution shown below" width="544" height="212" loading="lazy">
+        <figcaption>Pick your institution from the list. This example is ours.</figcaption>
+      </figure>
+      <ol start="3">
+        <li>Your institution's page opens. Copy the <b>OpenAlex ID</b> from the box at the top.</li>
+      </ol>
+      <figure>
+        <img src="../assets/images/projects/openalex-publications/openalex-id.png" alt="Box at the top of an institution's page in OpenAlex, with the OpenAlex ID on the last line" width="618" height="184" loading="lazy">
+        <figcaption>The ID is on the last line. This one is for ICTS, so use the one on your own institution's page.</figcaption>
+      </figure>
+      <p class="check"><b>Check:</b> the name and homepage are your institution's. Many institutions have similar names.</p>
     </div>
 
     <div class="step">
@@ -233,12 +252,26 @@
 &lt;!-- Publications list from OpenAlex: END --&gt;</code></pre>
       <p>Find this line in the code and put your ID in place of <code>YOUR-INSTITUTION-ID</code>, keeping the quotation marks:</p>
       <pre class="prompt snippet" data-label="Change this line"><code>var INSTITUTION = 'YOUR-INSTITUTION-ID';</code></pre>
-      <p>To leave out preprints (such as arXiv papers), also delete <code>, 'preprint'</code> from the line that begins with <code>var TYPES</code>.</p>
       <p class="check"><b>Check:</b> save the file as <code>test.html</code> and double-click it. Your institute's publications should appear in the browser.</p>
     </div>
 
     <div class="step">
-      <h3><span class="num">3</span> Paste it into your web page</h3>
+      <h3><span class="num">3</span> Choose the document types (optional)</h3>
+      <p>The code shows articles, reviews, books, book chapters, conference papers and preprints. Skip this step if that suits you.</p>
+      <p>To see which types your institution has, go back to its OpenAlex page and find the <b>Type</b> box on the right-hand side, lower down. Click <b>More...</b> for the full list.</p>
+      <figure>
+        <img src="../assets/images/projects/openalex-publications/document-types.png" alt="Type box in OpenAlex listing article, preprint, book-chapter, conference-paper and erratum with the number of each" width="426" height="244" loading="lazy">
+        <figcaption>Document types and the number of works in each.</figcaption>
+      </figure>
+      <p>In the code, find the line that begins with <code>var TYPES</code> and keep only the types you want. For example:</p>
+      <pre class="prompt snippet" data-label="Without preprints"><code>var TYPES = ['article', 'review', 'book', 'book-chapter', 'conference-paper'];</code></pre>
+      <pre class="prompt snippet" data-label="Articles and reviews only"><code>var TYPES = ['article', 'review'];</code></pre>
+      <p>Write each type exactly as OpenAlex shows it, inside quotation marks, with a comma between them.</p>
+      <p class="check"><b>Check:</b> save <code>test.html</code> and open it again. The number at the top of the list should change.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">4</span> Paste it into your web page</h3>
       <p>Keep a copy of your page first. Then paste the whole code where the list should appear. In WordPress and similar tools, use a <b>Custom HTML</b> block.</p>
       <p>If you want it as a new tab, paste it inside the new tab's content. If you are not sure how, ask your website manager.</p>
       <p class="check"><b>Check:</b> open the page, click a few links, and read the first few entries. OpenAlex is built automatically, so a name or affiliation can sometimes be wrong.</p>
