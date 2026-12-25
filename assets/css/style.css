@@ -179,6 +179,12 @@ a:focus-visible, button:focus-visible {
   .author__urls li { margin: 0; }
 }
 
+/* Short sidebar: photo and links only */
+.sidebar--short .author__urls { margin-top: 1.1em; }
+@media (max-width: 860px) {
+  .sidebar--short .author__urls { grid-column: auto; margin-top: 0; }
+}
+
 /* ---------- main content ---------- */
 
 .page__title {
