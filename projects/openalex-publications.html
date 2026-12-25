@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Showing your institute's publications on your library website with OpenAlex: a step-by-step guide — Devanath P R</title>
+<meta name="description" content="A free, step-by-step guide for librarians: show your institute's publications on your library web page, updated automatically from OpenAlex.">
+<link rel="canonical" href="https://devanathpr.github.io/projects/openalex-publications.html">
+<meta name="author" content="Devanath P R">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Showing your institute's publications on your library website with OpenAlex: a step-by-step guide">
+<meta property="og:description" content="A free, step-by-step guide for librarians: show your institute's publications on your library web page, updated automatically from OpenAlex.">
+<meta property="og:url" content="https://devanathpr.github.io/projects/openalex-publications.html">
+<meta property="og:image" content="https://devanathpr.github.io/assets/images/projects/openalex-publications/library-page.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@im_dev94">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a href="../index.html" class="site-title">Devanath P R</a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="../index.html">About</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" aria-label="Author">
+    <div class="author__avatar">
+      <img src="../assets/images/devanath_p_r.jpeg" alt="Portrait of Devanath P R" width="200" height="200">
+    </div>
+    <div>
+      <h2 class="author__name">Devanath P R</h2>
+      <p class="author__bio">Scientific Assistant (Library), ICTS-TIFR &middot; Researcher in scientometrics and research evaluation</p>
+    </div>
+    <ul class="author__urls">
+      <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>Bengaluru, India</span></li>
+      <li><i class="fa-solid fa-building-columns" aria-hidden="true"></i><a href="https://www.icts.res.in/" target="_blank" rel="noopener">ICTS-TIFR</a></li>
+      <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:devanath.pr@icts.res.in">Email</a></li>
+      <li><i class="ai ai-google-scholar" aria-hidden="true"></i><a href="https://scholar.google.com/citations?user=OEaPe3gAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a></li>
+      <li><i class="ai ai-orcid" aria-hidden="true"></i><a href="https://orcid.org/0000-0002-0185-7108" target="_blank" rel="noopener">ORCID</a></li>
+      <li><i class="fa-brands fa-linkedin" aria-hidden="true"></i><a href="https://in.linkedin.com/in/devanath-p-r-b59282116" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><i class="fa-brands fa-x-twitter" aria-hidden="true"></i><a href="https://x.com/im_dev94" target="_blank" rel="noopener">@im_dev94</a></li>
+    </ul>
+  </aside>
+
+  <main class="page__content article">
+    <p class="crumb"><a href="../projects.html">Projects</a> / Publications from OpenAlex</p>
+    <h1 class="page__title">Showing your institute's publications on your library website with OpenAlex: a step-by-step guide</h1>
+    <p class="article__meta">Devanath P R · ICTS-TIFR Library, Bengaluru · December 2026 · 5-minute read</p>
+
+    <div class="callout">
+      <span class="label">In short</span>
+      <p>You can show your institute's latest publications on your library website, and the list updates itself. The data comes from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a>, a free and open catalogue of research. You copy one block of code, change one line and paste it into your page. No programming is needed.</p>
+    </div>
+
+    <h2>What you will get</h2>
+    <p>This is the <a href="https://library.icts.res.in/opac-tmpl/bootstrap/en/modules/pages/resources.html#publications" target="_blank" rel="noopener">Recent Publications tab</a> on our library page at ICTS. The newest works come first, and our own authors are in bold.</p>
+    <figure>
+      <img src="../assets/images/projects/openalex-publications/library-page.png" alt="ICTS Library Resources page with the Recent Publications tab open, listing titles, authors, journal or arXiv, and DOI links" width="610" height="954" loading="lazy">
+      <figcaption>Recent publications on the ICTS Library page. The code below gives a similar list in a plain style that suits any website.</figcaption>
+    </figure>
+    <p>I got this idea from the <a href="https://library.imsc.res.in/" target="_blank" rel="noopener">IMSc Library website</a>.</p>
+
+    <h2>Step by step</h2>
+
+    <div class="step">
+      <h3><span class="num">1</span> Find your institution's ID</h3>
+      <p>Every institution has an ID in OpenAlex. Open this address in your browser, with your institution's name in place of the capital letters:</p>
+      <pre class="prompt snippet" data-label="Address"><code>https://api.openalex.org/institutions?search=YOUR INSTITUTION NAME&amp;select=id,display_name,country_code</code></pre>
+      <p>Find your institution in the result. Its ID is the last part of the <code>id</code> line: the letter <b>I</b> followed by numbers.</p>
+      <p class="check"><b>Check:</b> the name and country are yours. Many institutions have similar names.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">2</span> Copy the code and put in your ID</h3>
+      <p>Click <b>Copy</b> and paste the code into Notepad (not Word). Or <a href="../assets/code/openalex-publications.html" download>download it as a file</a>.</p>
+      <pre class="prompt snippet long" data-label="Code"><code>&lt;!-- Publications list from OpenAlex: START --&gt;
+&lt;style&gt;
+.oa-pubs { line-height: 1.55; }
+.oa-pubs .oa-status { font-size: .9em; color: #5f5f5f; margin: 0 0 .5em; }
+.oa-pubs .oa-item { padding: 12px 0; border-bottom: 1px solid #e3e3e3; }
+.oa-pubs .oa-title { font-weight: 700; }
+.oa-pubs .oa-line { font-size: .9em; color: #5f5f5f; overflow-wrap: anywhere; }
+.oa-pubs .oa-own { font-weight: 700; color: #222; }
+.oa-pubs .oa-more { margin: 14px 0; padding: 8px 16px; font: inherit; font-size: .9em; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 3px; cursor: pointer; }
+.oa-pubs .oa-source { font-size: .85em; color: #5f5f5f; margin-top: 10px; }
+&lt;/style&gt;
+
+&lt;div class="oa-pubs" id="oa-publications"&gt;
+  &lt;div class="oa-status" role="status"&gt;&lt;/div&gt;
+  &lt;div class="oa-list"&gt;&lt;/div&gt;
+  &lt;button type="button" class="oa-more" hidden&gt;Show more&lt;/button&gt;
+  &lt;div class="oa-source"&gt;Publication data from &lt;a href="https://openalex.org" target="_blank" rel="noopener"&gt;OpenAlex&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+(function () {
+  /* ===== CHANGE THESE FOR YOUR LIBRARY ===== */
+  var INSTITUTION = 'YOUR-INSTITUTION-ID';   // begins with I, followed by numbers
+  var PER_PAGE = 10;   // how many to show at a time
+  var TYPES = ['article', 'review', 'book', 'book-chapter', 'conference-paper', 'preprint'];
+  /* ===== NOTHING TO CHANGE BELOW THIS LINE ===== */
+
+  var MAX_AUTHORS = 10;   // longer author lists end with "et al."
+  var root = document.getElementById('oa-publications');
+  if (!root) return;
+  var statusBox = root.querySelector('.oa-status');
+  var list = root.querySelector('.oa-list');
+  var more = root.querySelector('.oa-more');
+  var page = 0, shown = 0, started = false;
+
+  function apiUrl(n) {
+    return 'https://api.openalex.org/works?filter=authorships.institutions.lineage:' + INSTITUTION +
+      ',type:' + TYPES.join('|') +
+      '&amp;sort=publication_date:desc&amp;per_page=' + PER_PAGE + '&amp;page=' + n +
+      '&amp;select=id,title,publication_year,type,doi,authorships,primary_location';
+  }
+
+  // Keeps each answer in the visitor's browser for 12 hours, so OpenAlex is asked less often
+  function getCached(url) {
+    var key = 'oa-pubs:' + url;
+    try {
+      var old = JSON.parse(localStorage.getItem(key));
+      if (old &amp;&amp; Date.now() - old.time &lt; 12 * 3600 * 1000) return Promise.resolve(old.data);
+    } catch (e) {}
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), data: data })); } catch (e) {}
+      return data;
+    });
+  }
+
+  // Titles can contain formula tags and codes such as &amp;amp;. Keep only the text.
+  function plain(text) {
+    var doc = new DOMParser().parseFromString(String(text), 'text/html');
+    return doc.body.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function add(parent, tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function isOwn(authorship) {
+    return (authorship.institutions || []).some(function (inst) {
+      return [inst.id].concat(inst.lineage || []).some(function (id) {
+        return String(id).split('/').pop().toUpperCase() === INSTITUTION.toUpperCase();
+      });
+    });
+  }
+
+  function showAuthors(box, authorships) {
+    var people = (authorships || []).map(function (a) {
+      var name = (a.author &amp;&amp; a.author.display_name) || a.raw_author_name || 'Unknown';
+      return { name: name, own: isOwn(a) };
+    });
+    // In a long list, our own authors are shown even if they come late
+    var visible = people.filter(function (p, i) { return i &lt; MAX_AUTHORS || p.own; });
+    visible.forEach(function (p, i) {
+      if (i) box.appendChild(document.createTextNode(', '));
+      add(box, 'span', p.own ? 'oa-own' : '', p.name);
+    });
+    if (visible.length &lt; people.length) box.appendChild(document.createTextNode(' et al.'));
+  }
+
+  function showWork(work) {
+    var item = add(list, 'div', 'oa-item');
+    add(item, 'div', 'oa-title', plain(work.title || 'Untitled'));
+    showAuthors(add(item, 'div', 'oa-line'), work.authorships);
+    var place = work.primary_location &amp;&amp; work.primary_location.source;
+    var facts = [work.publication_year, place &amp;&amp; place.display_name, work.type === 'preprint' &amp;&amp; 'Preprint'];
+    add(item, 'div', 'oa-line', facts.filter(Boolean).join(' \u00b7 '));
+    // Link to the DOI. A new preprint may not have one yet, so use its web page instead
+    var address = work.doi || (work.primary_location &amp;&amp; work.primary_location.landing_page_url) || '';
+    if (/^https?:\/\//.test(address)) {
+      var line = add(item, 'div', 'oa-line', work.doi ? 'DOI: ' : 'Link: ');
+      var link = add(line, 'a', '', address);
+      link.href = address; link.target = '_blank'; link.rel = 'noopener';
+    }
+  }
+
+  function loadNext() {
+    more.hidden = true;
+    statusBox.textContent = 'Loading publications...';
+    getCached(apiUrl(page + 1)).then(function (data) {
+      var total = data.meta.count;
+      page += 1;
+      data.results.forEach(showWork);
+      shown += data.results.length;
+      statusBox.textContent = shown
+        ? 'Showing ' + shown + ' of ' + total.toLocaleString() + ' publications'
+        : 'No publications found.';
+      more.textContent = 'Show more';
+      more.hidden = !data.results.length || shown &gt;= total;
+    }).catch(function (err) {
+      console.error('OpenAlex publications:', err);
+      statusBox.textContent = 'The list could not be loaded right now. Please try again later.';
+      more.textContent = 'Try again';
+      more.hidden = false;
+    });
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    if (/^I\d+$/i.test(INSTITUTION)) loadNext();
+    else statusBox.textContent = 'Please put your OpenAlex institution ID in the code. It begins with I, followed by numbers.';
+  }
+  more.addEventListener('click', loadNext);
+
+  // Load only when the list becomes visible, for example when its tab is opened
+  if ('IntersectionObserver' in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); start(); }
+    });
+    watcher.observe(root);
+  } else { start(); }
+})();
+&lt;/script&gt;
+&lt;!-- Publications list from OpenAlex: END --&gt;</code></pre>
+      <p>Find this line in the code and put your ID in place of <code>YOUR-INSTITUTION-ID</code>, keeping the quotation marks:</p>
+      <pre class="prompt snippet" data-label="Change this line"><code>var INSTITUTION = 'YOUR-INSTITUTION-ID';</code></pre>
+      <p>To leave out preprints (such as arXiv papers), also delete <code>, 'preprint'</code> from the line that begins with <code>var TYPES</code>.</p>
+      <p class="check"><b>Check:</b> save the file as <code>test.html</code> and double-click it. Your institute's publications should appear in the browser.</p>
+    </div>
+
+    <div class="step">
+      <h3><span class="num">3</span> Paste it into your web page</h3>
+      <p>Keep a copy of your page first. Then paste the whole code where the list should appear. In WordPress and similar tools, use a <b>Custom HTML</b> block.</p>
+      <p>If you want it as a new tab, paste it inside the new tab's content. If you are not sure how, ask your website manager.</p>
+      <p class="check"><b>Check:</b> open the page, click a few links, and read the first few entries. OpenAlex is built automatically, so a name or affiliation can sometimes be wrong.</p>
+    </div>
+
+    <h2>Using Koha?</h2>
+    <p>The same code also works on the Koha OPAC home page. Paste it into <b>OpacMainUserBlock</b>, under <i>Tools › HTML customizations</i> (<i>Tools › News</i> in versions before 21.11). Use the text editor, not the visual editor, and keep a copy of what is already there.</p>
+
+    <h2>If something goes wrong</h2>
+    <table>
+      <tr><th>What you see</th><th>What to do</th></tr>
+      <tr><td>Nothing, or the code itself as text</td><td>Your editor changed the code. Paste it again in the HTML or text view.</td></tr>
+      <tr><td>"Please put your OpenAlex institution ID" or "No publications found"</td><td>Check the ID. It begins with <b>I</b> and stays inside the quotation marks.</td></tr>
+      <tr><td>"The list could not be loaded"</td><td>Try again later. OpenAlex has a free daily limit, about 1,000 lists for a whole campus network when I checked in December 2026. If it never loads, your website may be blocking <code>api.openalex.org</code>, so ask your website manager.</td></tr>
+    </table>
+
+    <h2>Is it really free?</h2>
+    <p>Yes. The data is free for anyone to use, and you do not need an account for this. See the <a href="https://help.openalex.org/api/authentication/" target="_blank" rel="noopener">OpenAlex limits</a> if your website is very busy.</p>
+
+    <p class="note">Questions or want to try this in your library? <a href="mailto:devanath.pr@icts.res.in">Write to me</a>.</p>
+
+    <section class="comments" id="comments" aria-labelledby="comments-title">
+      <h2 id="comments-title">Comments</h2>
+      <p class="comments__intro">Tried this in your library, or have a question? Leave a comment below. Commenting uses a free GitHub account. No GitHub account? <a href="mailto:devanath.pr@icts.res.in?subject=OpenAlex%20publications%20guide">Write to me</a> instead.</p>
+      <div class="giscus"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="page__footer">
+  <div class="inner">
+    <div class="follow">
+      <strong>Follow:</strong>
+      <a href="https://scholar.google.com/citations?user=OEaPe3gAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar" aria-hidden="true"></i>Scholar</a>
+      <a href="https://orcid.org/0000-0002-0185-7108" target="_blank" rel="noopener"><i class="ai ai-orcid" aria-hidden="true"></i>ORCID</a>
+      <a href="https://in.linkedin.com/in/devanath-p-r-b59282116" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+    </div>
+    <div>Last updated December 2026</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('pre.prompt').forEach(function (pre) {
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'copy-btn'; b.textContent = 'Copy';
+  b.addEventListener('click', function () {
+    var t = pre.querySelector('code').innerText;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+      b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+    }).catch(function () { b.textContent = 'Select & copy'; });
+  });
+  pre.appendChild(b);
+});
+</script>
+
+<script>
+/* Comments (giscus) */
+(function () {
+  var cfg = {
+    repo: 'devanathpr/devanathpr.github.io',
+    repoId: 'R_kgDOP4xrxA',
+    category: 'Announcements',
+    categoryId: 'DIC_kwDOP4xrxM4DOP12'
+  };
+  var box = document.querySelector('.giscus');
+  if (!box) return;
+  var g = document.createElement('script');
+  g.src = 'https://giscus.app/client.js';
+  g.setAttribute('data-repo', cfg.repo);
+  g.setAttribute('data-repo-id', cfg.repoId);
+  g.setAttribute('data-category', cfg.category);
+  g.setAttribute('data-category-id', cfg.categoryId);
+  g.setAttribute('data-mapping', 'pathname');
+  g.setAttribute('data-strict', '1');
+  g.setAttribute('data-reactions-enabled', '1');
+  g.setAttribute('data-emit-metadata', '0');
+  g.setAttribute('data-input-position', 'top');
+  g.setAttribute('data-theme', 'light');
+  g.setAttribute('data-lang', 'en');
+  g.setAttribute('data-loading', 'lazy');
+  g.crossOrigin = 'anonymous';
+  g.async = true;
+  box.appendChild(g);
+})();
+</script>
+</body>
+</html>

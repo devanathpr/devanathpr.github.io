@@ -1,0 +1,149 @@
+<!-- Publications list from OpenAlex: START -->
+<style>
+.oa-pubs { line-height: 1.55; }
+.oa-pubs .oa-status { font-size: .9em; color: #5f5f5f; margin: 0 0 .5em; }
+.oa-pubs .oa-item { padding: 12px 0; border-bottom: 1px solid #e3e3e3; }
+.oa-pubs .oa-title { font-weight: 700; }
+.oa-pubs .oa-line { font-size: .9em; color: #5f5f5f; overflow-wrap: anywhere; }
+.oa-pubs .oa-own { font-weight: 700; color: #222; }
+.oa-pubs .oa-more { margin: 14px 0; padding: 8px 16px; font: inherit; font-size: .9em; background: #fff; color: #222; border: 1px solid #bbb; border-radius: 3px; cursor: pointer; }
+.oa-pubs .oa-source { font-size: .85em; color: #5f5f5f; margin-top: 10px; }
+</style>
+
+<div class="oa-pubs" id="oa-publications">
+  <div class="oa-status" role="status"></div>
+  <div class="oa-list"></div>
+  <button type="button" class="oa-more" hidden>Show more</button>
+  <div class="oa-source">Publication data from <a href="https://openalex.org" target="_blank" rel="noopener">OpenAlex</a></div>
+</div>
+
+<script>
+(function () {
+  /* ===== CHANGE THESE FOR YOUR LIBRARY ===== */
+  var INSTITUTION = 'YOUR-INSTITUTION-ID';   // begins with I, followed by numbers
+  var PER_PAGE = 10;   // how many to show at a time
+  var TYPES = ['article', 'review', 'book', 'book-chapter', 'conference-paper', 'preprint'];
+  /* ===== NOTHING TO CHANGE BELOW THIS LINE ===== */
+
+  var MAX_AUTHORS = 10;   // longer author lists end with "et al."
+  var root = document.getElementById('oa-publications');
+  if (!root) return;
+  var statusBox = root.querySelector('.oa-status');
+  var list = root.querySelector('.oa-list');
+  var more = root.querySelector('.oa-more');
+  var page = 0, shown = 0, started = false;
+
+  function apiUrl(n) {
+    return 'https://api.openalex.org/works?filter=authorships.institutions.lineage:' + INSTITUTION +
+      ',type:' + TYPES.join('|') +
+      '&sort=publication_date:desc&per_page=' + PER_PAGE + '&page=' + n +
+      '&select=id,title,publication_year,type,doi,authorships,primary_location';
+  }
+
+  // Keeps each answer in the visitor's browser for 12 hours, so OpenAlex is asked less often
+  function getCached(url) {
+    var key = 'oa-pubs:' + url;
+    try {
+      var old = JSON.parse(localStorage.getItem(key));
+      if (old && Date.now() - old.time < 12 * 3600 * 1000) return Promise.resolve(old.data);
+    } catch (e) {}
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      try { localStorage.setItem(key, JSON.stringify({ time: Date.now(), data: data })); } catch (e) {}
+      return data;
+    });
+  }
+
+  // Titles can contain formula tags and codes such as &amp;. Keep only the text.
+  function plain(text) {
+    var doc = new DOMParser().parseFromString(String(text), 'text/html');
+    return doc.body.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function add(parent, tag, className, text) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function isOwn(authorship) {
+    return (authorship.institutions || []).some(function (inst) {
+      return [inst.id].concat(inst.lineage || []).some(function (id) {
+        return String(id).split('/').pop().toUpperCase() === INSTITUTION.toUpperCase();
+      });
+    });
+  }
+
+  function showAuthors(box, authorships) {
+    var people = (authorships || []).map(function (a) {
+      var name = (a.author && a.author.display_name) || a.raw_author_name || 'Unknown';
+      return { name: name, own: isOwn(a) };
+    });
+    // In a long list, our own authors are shown even if they come late
+    var visible = people.filter(function (p, i) { return i < MAX_AUTHORS || p.own; });
+    visible.forEach(function (p, i) {
+      if (i) box.appendChild(document.createTextNode(', '));
+      add(box, 'span', p.own ? 'oa-own' : '', p.name);
+    });
+    if (visible.length < people.length) box.appendChild(document.createTextNode(' et al.'));
+  }
+
+  function showWork(work) {
+    var item = add(list, 'div', 'oa-item');
+    add(item, 'div', 'oa-title', plain(work.title || 'Untitled'));
+    showAuthors(add(item, 'div', 'oa-line'), work.authorships);
+    var place = work.primary_location && work.primary_location.source;
+    var facts = [work.publication_year, place && place.display_name, work.type === 'preprint' && 'Preprint'];
+    add(item, 'div', 'oa-line', facts.filter(Boolean).join(' \u00b7 '));
+    // Link to the DOI. A new preprint may not have one yet, so use its web page instead
+    var address = work.doi || (work.primary_location && work.primary_location.landing_page_url) || '';
+    if (/^https?:\/\//.test(address)) {
+      var line = add(item, 'div', 'oa-line', work.doi ? 'DOI: ' : 'Link: ');
+      var link = add(line, 'a', '', address);
+      link.href = address; link.target = '_blank'; link.rel = 'noopener';
+    }
+  }
+
+  function loadNext() {
+    more.hidden = true;
+    statusBox.textContent = 'Loading publications...';
+    getCached(apiUrl(page + 1)).then(function (data) {
+      var total = data.meta.count;
+      page += 1;
+      data.results.forEach(showWork);
+      shown += data.results.length;
+      statusBox.textContent = shown
+        ? 'Showing ' + shown + ' of ' + total.toLocaleString() + ' publications'
+        : 'No publications found.';
+      more.textContent = 'Show more';
+      more.hidden = !data.results.length || shown >= total;
+    }).catch(function (err) {
+      console.error('OpenAlex publications:', err);
+      statusBox.textContent = 'The list could not be loaded right now. Please try again later.';
+      more.textContent = 'Try again';
+      more.hidden = false;
+    });
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+    if (/^I\d+$/i.test(INSTITUTION)) loadNext();
+    else statusBox.textContent = 'Please put your OpenAlex institution ID in the code. It begins with I, followed by numbers.';
+  }
+  more.addEventListener('click', loadNext);
+
+  // Load only when the list becomes visible, for example when its tab is opened
+  if ('IntersectionObserver' in window) {
+    var watcher = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); start(); }
+    });
+    watcher.observe(root);
+  } else { start(); }
+})();
+</script>
+<!-- Publications list from OpenAlex: END -->

@@ -378,6 +378,26 @@ pre.prompt::before {
   font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
   color: #8a5a00; margin-bottom: 0.4em;
 }
+/* Code to copy: same box as a prompt, with its own label (data-label) */
+pre.prompt.snippet { border-left-color: var(--link); overflow-wrap: anywhere; }
+pre.prompt.snippet::before { content: attr(data-label); color: var(--link); }
+pre.prompt.long { max-height: 26em; overflow-y: auto; }
+
+/* Code to copy: same box as a prompt, with its own label (data-label) */
+pre.prompt.snippet { border-left-color: var(--link); overflow-wrap: anywhere; }
+pre.prompt.snippet::before { content: attr(data-label); color: var(--link); }
+pre.prompt.long { max-height: 26em; overflow-y: auto; }
+
+/* Code to copy: same box as a prompt, with its own label (data-label) */
+pre.prompt.snippet { border-left-color: var(--link); overflow-wrap: anywhere; }
+pre.prompt.snippet::before { content: attr(data-label); color: var(--link); }
+pre.prompt.long { max-height: 26em; overflow-y: auto; }
+
+/* Code to copy: same box as a prompt, with its own label (data-label) */
+pre.prompt.snippet { border-left-color: var(--link); overflow-wrap: anywhere; }
+pre.prompt.snippet::before { content: attr(data-label); color: var(--link); }
+pre.prompt.long { max-height: 26em; overflow-y: auto; }
+
 .copy-btn {
   position: absolute; top: 0.6em; right: 0.6em;
   font: inherit; font-family: var(--sans); font-size: 0.75rem;
